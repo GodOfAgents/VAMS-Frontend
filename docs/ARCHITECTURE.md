@@ -6,7 +6,7 @@ VAMS uses one React/Vite source tree with three logically separate surfaces:
 
 - `MarketingLayout`: editorial protocol routes and one lazy neural topography visual
 - `ConsoleLayout`: read-only protocol entity inspection
-- `StatusLayout`: operational observations and release-readiness evidence
+- `StatusLayout`: operational observations and the reviewed repository release snapshot
 
 Documentation remains generated from repository Markdown.
 
@@ -69,6 +69,29 @@ AND Gateway support
 ```
 
 The explorer is always read-only.
+
+## Reviewed release snapshot boundary
+
+`src/data/releaseSnapshot.js` is the versioned, Zod-validated source for both
+`/status` and `/evidence`. It records the profile, readiness matrix, finding
+dispositions, attributed verification observations, blockers, milestones,
+missing artifacts, source digests, evidence cutoff, review date, base commits,
+and dirty-tree disclosure. Invalid snapshot data renders “Snapshot unavailable”
+and cannot show a positive readiness state.
+
+The release snapshot is repository data; it is not a Gateway response.
+`ExplorerClient` routes, schemas, and provenance envelopes remain unchanged.
+Gateway-supplied evidence is displayed in a separate section and cannot hide or
+overwrite repository readiness. An explicit simulation remains visibly
+`SIMULATED` and also cannot alter the snapshot. Local test results remain
+observations of their recorded working tree and never certify a clean release
+commit. Unpublished supporting records are identified by document name and
+digest; private paths, credentials, raw scanner output, and operational
+instructions are not rendered.
+
+The snapshot is updated manually after reviewing source records. Canary
+admission covers the 35 G0–G4 tracks; public readiness requires all 36 tracks.
+Both routes retain `BLOCKED` until accepted release evidence supports a change.
 
 ## Neural renderer boundary
 

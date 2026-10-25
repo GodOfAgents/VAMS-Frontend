@@ -30,7 +30,7 @@ const routeMetadata = {
   },
   '/status': {
     title: 'Verification status | VAMS',
-    description: 'Review the current VAMS pre-testnet readiness, verified evidence, unresolved gates, and public capability boundaries.',
+    description: 'Review the versioned VAMS testnet snapshot, BLOCKED release status, reconciled readiness tracks, dated local checks, and remaining gates.',
   },
   '/overview': {
     title: 'Read-only network overview | VAMS',
@@ -54,7 +54,7 @@ const routeMetadata = {
   },
   '/evidence': {
     title: 'Evidence registry | VAMS',
-    description: 'Inspect source-backed VAMS evidence records while preserving the boundary between implementation, deployment, and live observation.',
+    description: 'Inspect the shared VAMS release snapshot, all 36 control tracks, finding dispositions, verification limits, missing artifacts, and separate Gateway evidence.',
   },
   '/system': {
     title: 'System information | VAMS',

@@ -16,9 +16,9 @@ const tones = {
   UNAVAILABLE: 'neutral',
 }
 
-export function StatusBadge({ state, prefix, title }) {
+export function StatusBadge({ state, prefix, title, label: displayLabel }) {
   const normalized = String(state || 'UNKNOWN').toUpperCase().replaceAll(' ', '_')
-  const label = normalized.replaceAll('_', ' ')
+  const label = displayLabel || normalized.replaceAll('_', ' ')
 
   return (
     <span className={`status-badge status-badge--${tones[normalized] || 'neutral'}`} title={title}>

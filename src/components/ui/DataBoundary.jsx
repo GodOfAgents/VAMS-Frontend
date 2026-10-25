@@ -1,7 +1,7 @@
 import { AlertTriangle, RefreshCw } from 'lucide-react'
 import { PresenceRegion } from '../../motion/primitives.jsx'
 
-export function DataBoundary({ resource, children, emptyMessage = 'No records are visible in this environment.', onRetry }) {
+export function DataBoundary({ resource, children, emptyMessage = 'No records are visible in this environment.', errorTitle = 'Gateway unavailable', onRetry }) {
   if (resource.loading) {
     return (
       <PresenceRegion className="data-boundary-presence" stateKey="loading">
@@ -16,7 +16,7 @@ export function DataBoundary({ resource, children, emptyMessage = 'No records ar
         <div className="data-state data-state--error" role="alert">
           <AlertTriangle aria-hidden="true" size={22} />
           <div>
-            <strong>Gateway unavailable</strong>
+            <strong>{errorTitle}</strong>
             <p>{resource.error.message}</p>
             <p className="mono-note">No simulated data has been substituted.</p>
           </div>

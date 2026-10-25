@@ -8,6 +8,7 @@ import { Brand } from '../components/navigation/Brand.jsx'
 import { SimulationBanner } from '../components/disclosures/SimulationBanner.jsx'
 import { StatusBadge } from '../components/ui/StatusBadge.jsx'
 import { useProtocol } from '../features/protocol/ProtocolProvider.jsx'
+import { getGatewayAvailability } from '../features/protocol/gatewayAvailability.js'
 import { useResource } from '../features/protocol/useResource.js'
 import { RouteMotion } from '../motion/primitives.jsx'
 
@@ -40,6 +41,7 @@ export function ConsoleLayout() {
   const [mobileOpen, setMobileOpen] = useState(false)
   const { environment } = useProtocol()
   const meta = useResource('meta')
+  const gateway = getGatewayAvailability(environment, meta)
 
   return (
     <div className="console-shell">
@@ -73,7 +75,7 @@ export function ConsoleLayout() {
           <div className="console-header__status">
             <Activity aria-hidden="true" size={15} />
             <span>Gateway</span>
-            <StatusBadge state={meta.error ? 'OFFLINE' : meta.loading ? 'UNKNOWN' : meta.result?.data?.gateway_status || 'UNKNOWN'} />
+            <StatusBadge state={gateway.state} label={gateway.label} title={gateway.detail} />
           </div>
           <div className="console-header__actions">
             <Link to="/">Protocol site</Link>

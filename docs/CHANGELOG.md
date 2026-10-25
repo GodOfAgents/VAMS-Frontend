@@ -6,6 +6,9 @@ All notable frontend changes are documented here following Keep a Changelog.
 
 ### Added
 
+- A shared, versioned, Zod-validated repository snapshot for `/status` and `/evidence`, with source digests, track and finding totals, dated verification, release gates, and dirty-tree disclosure.
+- Separate Gateway-supplied evidence and consistent Gateway availability labels that cannot replace repository readiness.
+- Stable evidence section anchors, expandable control-track and verification details, and snapshot failure states.
 - Distinct Protocol, Network, Build, Operate, and Research public-page compositions with clearer builder and operator pathways.
 - A persistent animation preference and improved public navigation focus, dismissal, and route-title behavior.
 
@@ -28,6 +31,9 @@ All notable frontend changes are documented here following Keep a Changelog.
 
 ### Changed
 
+- Reordered status content around the restricted faucet-only release profile, BLOCKED state, readiness totals, recorded checks, remaining gates, and operational observations.
+- Expanded `/evidence` to include all 36 control tracks, recorded finding dispositions, source attribution, missing artifacts, canary scope, and public-observation milestones.
+- Kept readiness fail-closed when Gateway requests fail, return malformed or empty evidence, or use explicit simulation.
 - Reworked the public navigation as a restrained, refraction-enhanced glass capsule on capable desktops, with CSS glass surfaces and performance, pointer, and reduced-motion fallbacks across marketing pages.
 - Art-directed the public homepage around the “Design the Exit” continuity question, a conceptual provider-change model, evidence-first calls to action, and clearer audience routes. The model explicitly labels deployment as pending and makes no live handoff claim.
 - Carried the exit-test campaign through Protocol, Network, Build, Operate, and Research with a shared responsive motif and page-specific questions, requirements, and verification links.

@@ -168,7 +168,7 @@ for (const surface of [
     expect(documentWidth).toBeLessThanOrEqual(390)
     expect(requestedAssets.some((url) => /three-marketing|gsap-marketing/.test(url))).toBe(false)
 
-    const surfaceSelector = surface.name === 'console' ? '.console-header' : '.status-column'
+    const surfaceSelector = surface.name === 'console' ? '.console-header' : '.release-summary'
     const surfaceStyle = await page.locator(surfaceSelector).first().evaluate((element) => {
       const style = getComputedStyle(element)
       return {

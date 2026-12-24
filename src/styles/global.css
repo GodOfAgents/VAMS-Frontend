@@ -786,6 +786,10 @@ pre {
   color: var(--canvas);
 }
 
+.topic-callout .eyebrow {
+  color: var(--ink-muted-on-light);
+}
+
 .topic-callout h2 {
   font-size: 2.4rem;
 }
@@ -2032,6 +2036,7 @@ body {
   position: relative;
   min-height: 44px;
   justify-content: center;
+  transition: color 180ms ease;
 }
 
 .marketing-nav__links a::after {
@@ -2088,8 +2093,9 @@ body {
   white-space: nowrap;
 }
 
-.smoke-text__word + .smoke-text__word {
-  margin-left: 0.22em;
+/* Trailing, not leading: a word that starts a wrapped line must stay flush left. */
+.smoke-text__word:not(:last-child) {
+  margin-right: 0.22em;
 }
 
 .smoke-text__letter {
@@ -3311,7 +3317,9 @@ body {
   --heading-display-leading: var(--leading-display);
   --heading-section-leading: var(--leading-section);
   --heading-card-leading: var(--leading-card);
-  --tile-transition: 180ms cubic-bezier(.2, .7, .25, 1);
+  --tile-duration: 180ms;
+  /* Duration plus easing: valid in `transition`, invalid in `transition-duration`. */
+  --tile-transition: var(--tile-duration) cubic-bezier(.2, .7, .25, 1);
 }
 
 h1,
@@ -3415,7 +3423,7 @@ h6,
 .research-source-link,
 .button,
 .icon-button {
-  transition-duration: var(--tile-transition);
+  transition-duration: var(--tile-duration);
 }
 
 .journey-grid a:hover,

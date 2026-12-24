@@ -43,6 +43,10 @@
   --leading-section: 1.08;
   --leading-card: 1.16;
   --leading-body: 1.65;
+  /* Secondary labels on the light callout panel; --ink-muted is for dark surfaces only. */
+  --ink-muted-on-light: #4a4a45;
+  /* Inline padding for any filled panel or row, so text never sits on its edge. */
+  --panel-padding: 24px;
   --radius-sm: 2px;
   --radius-md: 8px;
   --space-1: 0.25rem;
@@ -95,6 +99,7 @@
     --section-space: 56px;
     --heading-gap: 28px;
     --type-display: 2.48rem;
+    --panel-padding: 16px;
   }
 }
 
@@ -118,6 +123,7 @@
   :root {
     --page-gutter: 32px;
     --section-space: 104px;
+    --panel-padding: 32px;
     --heading-gap: 52px;
   }
 }
@@ -126,6 +132,7 @@
   :root {
     --page-gutter: 48px;
     --section-space: 120px;
+    --panel-padding: 32px;
     --heading-gap: 56px;
   }
 }
@@ -134,6 +141,7 @@
   :root {
     --page-gutter: 64px;
     --section-space: 132px;
+    --panel-padding: 32px;
     --heading-gap: 64px;
   }
 }

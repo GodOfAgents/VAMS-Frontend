@@ -31,6 +31,14 @@ All notable frontend changes are documented here following Keep a Changelog.
 - Explicit loading, ready, and fallback states for the lazy Three.js renderer.
 - A fixed full-homepage neural scene with lifecycle, architecture, evidence, journey, and CTA chapter art direction.
 
+### Fixed
+
+- Readable contrast for the lifecycle label on the light Build and Operate callout.
+- Hover fades on buttons, icon buttons, journey tiles, and navigation links, which previously changed instantly.
+- Wrapped display headings now align flush left instead of indenting continuation lines.
+- The Research proof band follows the page margins at every width.
+- Consistent inline padding in filled panels and rows, and clear spacing between Build and Operate actions.
+
 ### Changed
 
 - Research filters preserve query, section anchor, and reading position; readiness copy now marks the July 2026 repository snapshot as dated evidence.
